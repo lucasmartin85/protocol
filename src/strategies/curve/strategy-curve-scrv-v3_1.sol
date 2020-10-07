@@ -15,10 +15,10 @@ import "../../interfaces/controller.sol";
 import "../strategy-curve-base.sol";
 
 contract StrategyCurveSCRVv3_1 is StrategyCurveBase {
-    // Pools
-    address public scrv = 0xC25a3A3b969415c80451098fa907EC722572917F;
+    // Curve stuff
     address public susdv2_pool = 0xA5407eAE9Ba41422680e2e00537571bcC53efBfD;
     address public susdv2_gauge = 0xA90996896660DEcC6E997655E065b23788857849;
+    address public scrv = 0xC25a3A3b969415c80451098fa907EC722572917F;
 
     // Tokens we're farming
     address public crv = 0xD533a949740bb3306d119CC777fa900bA034cd52;
