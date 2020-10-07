@@ -4,9 +4,6 @@ pragma solidity ^0.6.2;
 import "../../lib/erc20.sol";
 import "../../lib/safe-math.sol";
 
-import "./scrv-voter.sol";
-import "./crv-locker.sol";
-
 import "../../interfaces/jar.sol";
 import "../../interfaces/curve.sol";
 import "../../interfaces/uniswapv2.sol";
@@ -19,8 +16,6 @@ contract StrategyCurve3CRVv1 is StrategyCurveBase {
     address public three_pool = 0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7;
     address public three_gauge = 0xbFcF63294aD7105dEa65aA58F8AE5BE2D9d0952A;
     address public three_crv = 0x6c3F90f043a72FA612cbac8115EE7e52BDe6E490;
-
-    address public crv = 0xD533a949740bb3306d119CC777fa900bA034cd52;
 
     constructor(
         address _governance,
@@ -42,7 +37,7 @@ contract StrategyCurve3CRVv1 is StrategyCurveBase {
 
     // **** Views ****
 
-    function getMostPremiumStablecoin()
+    function getMostPremium()
         public
         override
         view
@@ -95,7 +90,7 @@ contract StrategyCurve3CRVv1 is StrategyCurveBase {
         //      if so, a new strategy will be deployed.
 
         // stablecoin we want to convert to
-        (address to, uint256 toIndex) = getMostPremiumStablecoin();
+        (address to, uint256 toIndex) = getMostPremium();
 
         // Collects crv tokens
         // Don't bother voting in v1
