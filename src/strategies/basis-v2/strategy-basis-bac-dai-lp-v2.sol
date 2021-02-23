@@ -17,6 +17,7 @@ contract StrategyBasisBacDaiLpV2 is StrategyBasisFarmBaseV2 {
         public
         StrategyBasisFarmBaseV2(
             bac,
+            0x7E7aE8923876955d6Dcb7285c04065A1B9d6ED8c, // Basis V2 Staking,
             0, // Basis Staking PID for BAC-DAI lp
             uni_bac_dai_lp,
             _governance,
