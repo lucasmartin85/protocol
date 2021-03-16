@@ -12,7 +12,7 @@ import "../../../pickle-jar.sol";
 import "../../../controller-v4.sol";
 import "../../../strategies/mirror/strategy-mirror-aapl-ust-lp.sol";
 
-contract StrategyMirrorTslaUstLpTest is StrategyMirrorFarmTestBase {
+contract StrategyMirrorAaplUstLpTest is StrategyMirrorFarmTestBase {
     function setUp() public {
         want = 0xB022e08aDc8bA2dE6bA4fECb59C6D502f66e953B; // UST-mAAPL
         token1 = 0xd36932143F6eBDEDD872D5Fb0651f4B72Fd15a84; // mAAPl
