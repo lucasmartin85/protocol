@@ -3,8 +3,6 @@
 pragma solidity ^0.6.7;
 pragma experimental ABIEncoderV2;
 
-import "./interfaces/controller.sol";
-
 import "./lib/erc20.sol";
 import "./lib/safe-math.sol";
 
@@ -245,11 +243,6 @@ contract ControllerV4 {
     function withdraw(address _token, uint256 _amount) public {
         require(msg.sender == jars[_token], "!jar");
         IStrategy(strategies[_token]).withdraw(_amount);
-    }
-
-    function withdrawReward(address _token, uint256 _reward) public {
-        require(msg.sender == jars[_token], "!jar");
-        IStrategy(strategies[_token]).withdrawReward(_reward);
     }
 
     // Function to swap between jars
