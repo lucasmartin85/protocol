@@ -1,8 +1,6 @@
-// Sources flattened with hardhat v2.2.0 https://hardhat.org
+// SPDX-License-Identifier: MIT
 
 // File src/lib/safe-math.sol
-
-// 
 
 pragma solidity ^0.6.0;
 
@@ -165,8 +163,6 @@ library SafeMath {
 
 // File src/lib/context.sol
 
-// 
-
 pragma solidity ^0.6.0;
 
 /*
@@ -194,8 +190,6 @@ abstract contract Context {
 // File src/lib/erc20.sol
 
 // File: contracts/GSN/Context.sol
-
-// 
 
 pragma solidity ^0.6.0;
 
@@ -789,8 +783,6 @@ library SafeERC20 {
 
 
 // File src/lib/enumerableSet.sol
-
-// 
 
 pragma solidity ^0.6.0;
 
@@ -1394,8 +1386,6 @@ abstract contract ContextMixin {
 
 // File src/lib/ownable.sol
 
-// 
-
 pragma solidity ^0.6.0;
 
 /**
@@ -1465,11 +1455,7 @@ contract Ownable is Context {
 
 // File src/polygon/pickle-token.sol
 
-pragma solidity 0.6.7;
-
-
-
-
+pragma solidity ^0.6.7;
 
 interface IChildToken {
     function deposit(address user, bytes calldata depositData) external;
