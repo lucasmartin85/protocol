@@ -95,9 +95,7 @@ describe("StrategyCurveAlusd3Crv Unit test", () => {
     });
     await controller.setStrategy(want, strategy.address, { from: governance });
 
-    await strategy.setKeepAlcx("2000", { from: governance });
-
-    const whaleAddr = "0xcfb464585241eab3ecb392011648a8e829b951ed";
+    const whaleAddr = "0xd44A4999DF99FB92Db7CdfE7Dea352a28bceDb63";
 
     alusd_3crv_whale = await unlockAccount(whaleAddr);
     alusd_3crv = await hre.ethers.getContractAt("ERC20", want);
@@ -461,11 +459,7 @@ describe("StrategyCurveAlusd3Crv Unit test", () => {
   };
 
   const travelTime = async (sec) => {
-    const avgTime = 13.2;
-    const blockNumber = Math.round(sec / avgTime);
-    for (let i = 0; i < blockNumber; i++) {
-      await hre.network.provider.send("evm_mine");
-    }
     await hre.network.provider.send("evm_increaseTime", [sec]);
+    await hre.network.provider.send("evm_mine");
   };
 });
