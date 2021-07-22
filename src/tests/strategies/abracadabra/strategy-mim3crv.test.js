@@ -1,7 +1,6 @@
 const {toWei} = require("../../utils/testHelper");
 const {getWantFromWhale} = require("../../utils/setupHelper");
 const {doTestBehaviorBase} = require("../testBehaviorBase");
-const {UNI_ROUTER} = require("../../utils/constants");
 
 describe("StrategyMim3Crv", () => {
   const want_addr = "0x5a6A4D54456819380173272A5E8E9B9904BdF41B";
