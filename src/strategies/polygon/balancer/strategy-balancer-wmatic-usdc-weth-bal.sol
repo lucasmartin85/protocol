@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.6.7;
+pragma experimental ABIEncoderV2;
 
 import "../strategy-base.sol";
 import "../../../lib/balancer-vault.sol";
 
-abstract contract StrategyBalancerWmaticUsdcWethBalLp is StrategyBase {
+contract StrategyBalancerWmaticUsdcWethBalLp is StrategyBase {
     // Token addresses
     address public vault = 0xBA12222222228d8Ba445958a75a0704d566BF2C8;
     bytes32 public poolId = 0x0297e37f1873d2dab4487aa67cd56b58e2f27875000100000000000000000002;
     
-    address public bal = 0x9a71012b13ca4d3d0cdc72a177df3ef03b0e76a3;
+    address public bal = 0x9a71012B13CA4d3D0Cdc72A177DF3ef03b0E76A3;
     address public token0 = wmatic;
     address public token1 = 0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174; // usdc
     address public token2 = weth;
@@ -22,9 +23,7 @@ abstract contract StrategyBalancerWmaticUsdcWethBalLp is StrategyBase {
     // pool deposit fee
     uint256 public depositFee = 0;
 
-    mapping (address => address[]) public uniswapRoutes;
-
-    address _lp = 0x0297e37f1873d2dab4487aa67cd56b58e2f27875;
+    address _lp = 0x0297e37f1873D2DAb4487Aa67cD56B58E2F27875;
 
     constructor(
         address _governance,
@@ -41,6 +40,10 @@ abstract contract StrategyBalancerWmaticUsdcWethBalLp is StrategyBase {
             _timelock
         )
     {
+    }
+
+    function getName() external override pure returns (string memory) {
+        return "StrategyBalancerWmaticUsdcWethBalLp";
     }
     
     function balanceOfPool() public override view returns (uint256) {
@@ -96,14 +99,14 @@ abstract contract StrategyBalancerWmaticUsdcWethBalLp is StrategyBase {
         IERC20(bal).safeApprove(vault, 0);
         IERC20(bal).safeApprove(vault, remainingRewardBalance);
 
-        IAsset[] memory assets = new IAsset[](2);
+        IAsset[] memory assets = new IAsset[](4);
         assets[0] = IAsset(token0);
         assets[1] = IAsset(token1);
         assets[2] = IAsset(token2);
         assets[3] = IAsset(token3);
         
         IBVault.JoinKind joinKind = IBVault.JoinKind.EXACT_TOKENS_IN_FOR_BPT_OUT;
-        uint256[] memory amountsIn = new uint256[](2);
+        uint256[] memory amountsIn = new uint256[](4);
         amountsIn[0] = 0;
         amountsIn[1] = 0;
         amountsIn[2] = 0;
@@ -118,11 +121,17 @@ abstract contract StrategyBalancerWmaticUsdcWethBalLp is StrategyBase {
         request.userData = userData;
         request.fromInternalBalance = false;
 
+        uint256 _before = IERC20(want).balanceOf(address(this));
+
         IBVault(vault).joinPool(
-          poolId(),
+          poolId,
           address(this),
           address(this),
           request
         );
-      }
+
+        uint256 _after = IERC20(want).balanceOf(address(this));
+        uint256 _amount = _after.sub(_before);
+        _distributePerformanceFeesBasedAmountAndDeposit(_amount);
+    }
 }
