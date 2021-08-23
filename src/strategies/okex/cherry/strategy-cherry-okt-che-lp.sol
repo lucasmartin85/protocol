@@ -18,8 +18,8 @@ contract StrategyCherryOktCheLp is StrategyCherryFarmBase {
     )
         public
         StrategyCherryFarmBase(
-            wokt,
             cherry,
+            wokt,
             otk_che_poolId,
             cherry_okt_che_lp,
             _governance,
@@ -27,7 +27,9 @@ contract StrategyCherryOktCheLp is StrategyCherryFarmBase {
             _controller,
             _timelock
         )
-    {}
+    {
+        uniswapRoutes[wokt] = [cherry, wokt];
+    }
 
     // **** Views ****
 
