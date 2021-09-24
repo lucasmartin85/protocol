@@ -72,13 +72,14 @@ contract StrategyBalancerWbtcWethUsdcLp is StrategyBase {
         IERC20(bal).safeApprove(vault, _rewardBalance);
 
         // Swap BAL for WETH
+        bytes memory data; 
         IBVault.SingleSwap memory swapParams;
         swapParams.poolId = balEthPool;
         swapParams.kind = IBVault.SwapKind.GIVEN_IN;
         swapParams.assetIn = IAsset(bal);
         swapParams.assetOut = IAsset(weth);
         swapParams.amount = _rewardBalance;
-        swapParams.userData = "";
+        swapParams.userData = data;
 
         IBVault.FundManagement memory funds;
         funds.sender = address(this);
