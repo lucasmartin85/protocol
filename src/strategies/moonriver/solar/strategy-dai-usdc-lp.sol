@@ -4,7 +4,7 @@ pragma solidity ^0.6.7;
 import "../strategy-solar-farm-base.sol";
 
 contract StrategyDaiUsdcLp is StrategySolarFarmBase {
-    uint256 public dai_usdc_poolId = 5;
+    uint256 public dai_usdc_poolId = 8;
 
     // Token addresses
     address public dai_usdc_lp = 0xFE1b71BDAEE495dCA331D28F5779E87bd32FbE53;
