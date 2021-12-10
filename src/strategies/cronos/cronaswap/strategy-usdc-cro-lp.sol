@@ -17,7 +17,7 @@ contract StrategyCronaCronaCroLp is StrategyCronaFarmBase {
         address _timelock
     )
         public
-        StrategyCronasFarmBase(
+        StrategyCronaFarmBase(
             usdc,
             cro,
             usdc_cro_poolId,
