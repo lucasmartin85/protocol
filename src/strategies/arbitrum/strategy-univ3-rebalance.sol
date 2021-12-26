@@ -205,10 +205,10 @@ abstract contract StrategyRebalanceUniV3 {
 
     function determineTicks() public view returns (int24, int24) {
         uint32[] memory _observeTime = new uint32[](2);
-        _observeTime[0] = 3600;
+        _observeTime[0] = 60;
         _observeTime[1] = 0;
         (int56[] memory _cumulativeTicks, ) = pool.observe(_observeTime);
-        int56 _averageTick = (_cumulativeTicks[1] - _cumulativeTicks[0]) / 3600;
+        int56 _averageTick = (_cumulativeTicks[1] - _cumulativeTicks[0]) / 60;
         int24 baseThreshold = tickSpacing * tickRangeMultiplier;
         return
             PoolVariables.baseTicks(
@@ -411,7 +411,7 @@ abstract contract StrategyRebalanceUniV3 {
         emit Rebalanced(tokenId, _tickLower, _tickUpper);
     }
 
-    function balanceProportion(int24 _tickLower, int24 _tickUpper) public onlyBenevolent {
+    function balanceProportion(int24 _tickLower, int24 _tickUpper) public {
         PoolVariables.Info memory _cache;
 
         _cache.amount0Desired = token0.balanceOf(address(this));
