@@ -10,7 +10,7 @@ abstract contract StrategyLqdrFarmLPBase is StrategyBase {
     address public token1;
 
     // How much LQDR tokens to keep?
-    uint256 public keepLQDR = 1000;
+    uint256 public keepLQDR = 420;
     uint256 public constant keepLQDRMax = 10000;
 
     mapping(address => address[]) public swapRoutes;
