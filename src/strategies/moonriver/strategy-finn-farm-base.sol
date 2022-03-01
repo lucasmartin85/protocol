@@ -2,6 +2,16 @@
 pragma solidity ^0.6.7;
 
 import "./strategy-base.sol";
+<<<<<<<< HEAD:src/strategies/fantom/strategy-oxd-lp-farm-base.sol
+import "../../interfaces/oxd-chef.sol";
+
+abstract contract StrategyOxdFarmBase is StrategyBase {
+    // Token addresses
+    address public constant oxd = 0xc165d941481e68696f43EE6E99BFB2B23E0E3114;
+    address public usdc = 0x04068DA6C83AFCFA0e13ba15A6696662335D5B75;
+    address public constant oxdChef =
+        0xa7821C3e9fC1bF961e280510c471031120716c3d;
+========
 import "../../interfaces/finn-chef.sol";
 
 abstract contract StrategyFinnFarmBase is StrategyBase {
@@ -9,13 +19,20 @@ abstract contract StrategyFinnFarmBase is StrategyBase {
     address public constant finn = 0x9A92B5EBf1F6F6f7d93696FCD44e5Cf75035A756;
     address public constant finnChef =
         0x1f4b7660b6AdC3943b5038e3426B33c1c0e343E6;
+>>>>>>>> master:src/strategies/moonriver/strategy-finn-farm-base.sol
 
     address public token0;
     address public token1;
 
+<<<<<<<< HEAD:src/strategies/fantom/strategy-oxd-lp-farm-base.sol
+    // How much OXD tokens to keep?
+    uint256 public keepOXD = 420;
+    uint256 public constant keepOXDMax = 10000;
+========
     // How much FINN tokens to keep?
     uint256 public keepFINN = 1000;
     uint256 public constant keepFINNMax = 10000;
+>>>>>>>> master:src/strategies/moonriver/strategy-finn-farm-base.sol
 
     uint256 public poolId;
     mapping(address => address[]) public uniswapRoutes;
@@ -33,6 +50,15 @@ abstract contract StrategyFinnFarmBase is StrategyBase {
         public
         StrategyBase(_lp, _governance, _strategist, _controller, _timelock)
     {
+<<<<<<<< HEAD:src/strategies/fantom/strategy-oxd-lp-farm-base.sol
+        // Spooky router
+        sushiRouter = 0xF491e7B69E4244ad4002BC14e878a34207E38c29;
+        poolId = _poolId;
+    }
+
+    function balanceOfPool() public view override returns (uint256) {
+        (uint256 amount, ) = IOxdChef(oxdChef).userInfo(poolId, address(this));
+========
         poolId = _poolId;
         token0 = _token0;
         token1 = _token1;
@@ -43,11 +69,16 @@ abstract contract StrategyFinnFarmBase is StrategyBase {
             poolId,
             address(this)
         );
+>>>>>>>> master:src/strategies/moonriver/strategy-finn-farm-base.sol
         return amount;
     }
 
     function getHarvestable() external view returns (uint256) {
+<<<<<<<< HEAD:src/strategies/fantom/strategy-oxd-lp-farm-base.sol
+        return IOxdChef(oxdChef).pendingOXD(poolId, address(this));
+========
         return IFinnChef(finnChef).pendingReward(poolId, address(this));
+>>>>>>>> master:src/strategies/moonriver/strategy-finn-farm-base.sol
     }
 
     // **** Setters ****
@@ -55,9 +86,15 @@ abstract contract StrategyFinnFarmBase is StrategyBase {
     function deposit() public override {
         uint256 _want = IERC20(want).balanceOf(address(this));
         if (_want > 0) {
+<<<<<<<< HEAD:src/strategies/fantom/strategy-oxd-lp-farm-base.sol
+            IERC20(want).safeApprove(oxdChef, 0);
+            IERC20(want).safeApprove(oxdChef, _want);
+            IOxdChef(oxdChef).deposit(poolId, _want);
+========
             IERC20(want).safeApprove(finnChef, 0);
             IERC20(want).safeApprove(finnChef, _want);
             IFinnChef(finnChef).deposit(poolId, _want);
+>>>>>>>> master:src/strategies/moonriver/strategy-finn-farm-base.sol
         }
     }
 
@@ -66,6 +103,15 @@ abstract contract StrategyFinnFarmBase is StrategyBase {
         override
         returns (uint256)
     {
+<<<<<<<< HEAD:src/strategies/fantom/strategy-oxd-lp-farm-base.sol
+        IOxdChef(oxdChef).withdraw(poolId, _amount);
+        return _amount;
+    }
+
+    function setKeepOXD(uint256 _keepOXD) external {
+        require(msg.sender == timelock, "!timelock");
+        keepOXD = _keepOXD;
+========
         IFinnChef(finnChef).withdraw(poolId, _amount);
         return _amount;
     }
@@ -73,10 +119,27 @@ abstract contract StrategyFinnFarmBase is StrategyBase {
     function setKeepFINN(uint256 _keepFINN) external {
         require(msg.sender == timelock, "!timelock");
         keepFINN = _keepFINN;
+>>>>>>>> master:src/strategies/moonriver/strategy-finn-farm-base.sol
     }
 
     // **** State Mutations ****
 
+<<<<<<<< HEAD:src/strategies/fantom/strategy-oxd-lp-farm-base.sol
+    function harvest() public virtual override {
+        // Collects OXD tokens
+        IOxdChef(oxdChef).deposit(poolId, 0);
+        uint256 _oxd = IERC20(oxd).balanceOf(address(this));
+
+        if (_oxd > 0) {
+            uint256 _keepOXD = _oxd.mul(keepOXD).div(keepOXDMax);
+            IERC20(oxd).safeTransfer(
+                IController(controller).treasury(),
+                _keepOXD
+            );
+            _oxd = _oxd.sub(_keepOXD);
+            uint256 toToken0 = _oxd.div(2);
+            uint256 toToken1 = _oxd.sub(toToken0);
+========
     function harvest() public override onlyBenevolent {
         // Collects FINN tokens
         IFinnChef(finnChef).deposit(poolId, 0);
@@ -91,6 +154,7 @@ abstract contract StrategyFinnFarmBase is StrategyBase {
             _finn = _finn.sub(_keepFINN);
             uint256 toToken0 = _finn.div(2);
             uint256 toToken1 = _finn.sub(toToken0);
+>>>>>>>> master:src/strategies/moonriver/strategy-finn-farm-base.sol
 
             if (uniswapRoutes[token0].length > 1) {
                 _swapSushiswapWithPath(uniswapRoutes[token0], toToken0);
