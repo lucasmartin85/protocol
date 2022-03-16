@@ -122,7 +122,7 @@ describe("StrategyFraxDAI", () => {
 
     await getWantFromWhale(DAIToken, toWei(100000), charles, "0x921760e71fb58dcc8de902ce81453e9e3d7fe253");
 
-    await getWantFromWhale(FXSToken, toWei(100000), alice, "0xC30A8c89B02180f8c184c1B8e8f76AF2B9d8f54D");
+    await getWantFromWhale(FXSToken, toWei(100000), alice, "0xF977814e90dA44bFA03b6295A0616a897441aceC");
 
     // transfer FXS to distributor
     fxs.connect(alice).transfer("0x278dc748eda1d8efef1adfb518542612b49fcd34", toWei(10000));
