@@ -71,12 +71,6 @@ contract ControllerV6 {
         jars[_pool] = _jar;
     }
 
-    // in case of strategy stuck and if we need to relink the new strategy
-    function removeJar(address _pool) public {
-        require(msg.sender == strategist || msg.sender == governance, "!strategist");
-        jars[_pool] = address(0);
-    }
-
     function approveStrategy(address _pool, address _strategy) public {
         require(msg.sender == timelock, "!timelock");
         approvedStrategies[_pool][_strategy] = true;
@@ -103,14 +97,6 @@ contract ControllerV6 {
             IStrategyV2(_current).withdrawAll();
         }
         strategies[_pool] = _strategy;
-    }
-
-    function getUpperTick(address _pool) external view returns (int24) {
-        return IStrategyV2(strategies[_pool]).tick_upper();
-    }
-
-    function getLowerTick(address _pool) external view returns (int24) {
-        return IStrategyV2(strategies[_pool]).tick_lower();
     }
 
     function earn(
